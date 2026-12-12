@@ -1,7 +1,7 @@
 // hum website: animated waves (same style as the app's visualizer), effects demo, scroll reveals.
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; // only skips the big tilts, the music motion stays
 
   // ───────── a made-up song: kick drum, hi-hats, a vocal line, all as 48 frequency bands
   const N = 48, BEAT = 60 / 112;
@@ -82,7 +82,7 @@
     return [g, w, h];
   }
   const bg = $('#bgWave'), mini = $('#miniWave'), stage = $('#fxWave');
-  const onScreen = el => { const r = el.getBoundingClientRect(); return still || (r.bottom > 0 && r.top < innerHeight); };
+  const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 
   const center = t => 0.5 + 0.3 * Math.sin(t * 1.6) * mix.spin;
   function draw(t) {
@@ -96,23 +96,86 @@
     }
   }
 
-  // ───────── player preview: moving progress bar
-  const total = 204; let pos = 72;
+  // ───────── player preview: songs change, progress moves, cover and play button pulse with the kick
+  const songs = $$('.tile').map(t => ({ el: t, title: t.querySelector('b').textContent, artist: t.querySelector('span').textContent,
+    a: t.querySelector('i').style.getPropertyValue('--a'), b: t.querySelector('i').style.getPropertyValue('--b') }));
+  let song = 0, total = 204, pos = 72;
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  function playSong(i) {
+    song = i % songs.length; const s = songs[song];
+    songs.forEach(x => x.el.classList.toggle('playing', x === s));
+    const txt = $('#nowTxt'); txt.classList.add('swap');
+    setTimeout(() => {
+      $('#nowTitle').textContent = s.title; $('#nowArtist').textContent = s.artist;
+      $('#nowArt').style.setProperty('--a', s.a); $('#nowArt').style.setProperty('--b', s.b);
+      txt.classList.remove('swap');
+    }, 380);
+    pos = 0; total = 170 + Math.round(Math.random() * 70);
+    $('#tTotal') && ($('#tTotal').textContent = clock(total));
+  }
+  playSong(0); pos = 72;
+  setInterval(() => playSong(song + 1), 7000);
   function player(dt) {
-    pos = (pos + dt) % total;
+    pos = Math.min(total, pos + dt * 3); // a bit faster than real time, so you can see it move
     $('#progFill').style.width = (pos / total * 100).toFixed(2) + '%';
     $('#tCur').textContent = clock(pos);
   }
 
+  // ───────── search box in the preview types by itself
+  const queries = ['drake', 'lofi beats to study', 'bass boosted', 'the weeknd', 'slowed + reverb', 'gym playlist'];
+  (async function type() {
+    const el = $('#typed'), wait = ms => new Promise(r => setTimeout(r, ms));
+    for (let q = 0; ; q = (q + 1) % queries.length) {
+      for (const ch of queries[q]) { el.textContent += ch; await wait(60 + Math.random() * 70); }
+      await wait(1700);
+      while (el.textContent) { el.textContent = el.textContent.slice(0, -1); await wait(28); }
+      await wait(400);
+    }
+  })();
+
+  // ───────── everything that moves to the beat
+  const beats = $$('.mark.beat'), final = $('.final'), art = $('#nowArt'), playBtn = $('#playBtn');
+  function pulse(t) {
+    const kick = Math.exp(-(t % BEAT) / 0.12) * Math.min(1.6, mix.kick);
+    const lv = [fast[3], fast[14], fast[30]];
+    beats.forEach(m => m.querySelectorAll('i').forEach((b, i) => b.style.setProperty('--s', (0.45 + Math.min(1, lv[i] * 1.25) * 0.6).toFixed(3))));
+    art.style.setProperty('--k', (1 + kick * 0.05).toFixed(3));
+    playBtn.style.setProperty('--k', (1 + kick * 0.08).toFixed(3));
+    final.style.setProperty('--k', (1 + kick * 0.12).toFixed(3));
+  }
+
+  // ───────── scroll: progress bar, app preview tilts flat as it comes into view
+  const bar = $('#scrollBar'), app = $('.app');
+  app.style.transition = 'opacity .9s var(--ease)';
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    if (calm) return;
+    const r = app.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * 0.75)));
+    app.style.transform = `perspective(1600px) rotateX(${(16 * (1 - p)).toFixed(2)}deg) scale(${(0.92 + 0.08 * p).toFixed(3)})`;
+  }
+
+  // ───────── mouse: soft light follows, download buttons lean toward the cursor
+  const spot = $('#spot'); let mx = innerWidth / 2, my = innerHeight / 3, sx = mx, sy = my;
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; document.body.classList.add('mouse'); }, { passive: true });
+  document.addEventListener('pointerleave', () => document.body.classList.remove('mouse'));
+  if (!calm) $$('.magnet').forEach(b => {
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.22}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+
+  // ───────── one loop for everything
   let last = performance.now() / 1000;
   function frame(now) {
     const t = now / 1000, dt = Math.min(0.1, t - last); last = t;
-    step(t); draw(t); player(dt);
+    step(t); draw(t); player(dt); pulse(t); onScroll();
+    sx += (mx - sx) * 0.12; sy += (my - sy) * 0.12; spot.style.transform = `translate(${sx}px, ${sy}px)`;
     requestAnimationFrame(frame);
   }
-  if (still) { for (let i = 0; i < 40; i++) step(1 + i / 60); draw(1.6); } else requestAnimationFrame(frame);
-  addEventListener('resize', () => still && draw(1.6));
+  requestAnimationFrame(frame);
 
   // ───────── effects demo
   $$('.fx').forEach(b => b.addEventListener('click', () => {
@@ -120,15 +183,34 @@
     $$('.fx').forEach(x => x.classList.toggle('on', x === b));
     $('#fxName').textContent = fx.name; $('#fxDesc').textContent = fx.desc;
     $('#miniFx').textContent = b.dataset.fx === 'off' ? 'Effects' : fx.name;
-    if (still) { for (let i = 0; i < 40; i++) { mix = { ...fx }; step(1 + i / 60); } draw(1.6); }
   }));
+
+  // ───────── headline: split into words that rise in one after another
+  $$('.split').forEach(h => {
+    let n = 0;
+    const wrap = node => [...node.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(part); return; }
+          const w = document.createElement('span'); w.className = 'w'; w.textContent = part;
+          w.style.transitionDelay = `${120 + n++ * 110}ms`; frag.append(w);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1 && c.tagName !== 'BR') wrap(c);
+    });
+    wrap(h);
+    requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add('in')));
+  });
 
   // ───────── scroll reveals
   const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: 0.12 });
-  $$('.reveal').forEach((el, i) => { el.style.transitionDelay = el.closest('.hero') ? `${i * 70}ms` : '0ms'; rv.observe(el); });
-  $$('.grid .card, .steps li').forEach((el, i) => el.style.transitionDelay = `${(i % 3) * 90}ms`);
+  $$('.reveal').forEach((el, i) => { el.style.transitionDelay = el.closest('.hero') ? `${300 + i * 90}ms` : '0ms'; rv.observe(el); });
+  $$('.grid .card, .steps li, .faq details').forEach((el, i) => el.style.transitionDelay = `${(i % 3) * 110}ms`);
+  rv.observe($('#steps'));
 
-  // ───────── cards: glow follows the mouse
+  // ───────── cards: glow and border light follow the mouse
   $$('.card').forEach(c => c.addEventListener('pointermove', e => {
     const r = c.getBoundingClientRect();
     c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`);

@@ -10,17 +10,19 @@
 <meta property="og:image" content="icon.png">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" type="image/png" href="icon.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
 <!-- the moving glow behind the whole page -->
+<div class="scrollbar" id="scrollBar" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
 <canvas id="bgWave" aria-hidden="true"></canvas>
 <div class="bg-glow" aria-hidden="true"></div>
 
 <header class="nav">
   <a class="brand" href="#top" aria-label="hum home">
-    <span class="mark"><i></i><i></i><i></i></span><span class="word">hum</span>
+    <span class="mark beat"><i></i><i></i><i></i></span><span class="word">hum</span>
   </a>
   <nav class="links">
     <a href="#features">Features</a>
@@ -34,11 +36,11 @@
 
   <!-- ───────────── hero -->
   <section class="hero">
-    <p class="pill reveal"><span class="dot"></span>Free for Windows 10 &amp; 11</p>
-    <h1 class="reveal">Music,<br><span class="grad">without the noise.</span></h1>
+    <p class="pill reveal"><span class="mini-eq"><i></i><i></i><i></i><i></i></span>Free for Windows 10 &amp; 11</p>
+    <h1 class="split">Music,<br><span class="grad">without the noise.</span></h1>
     <p class="lede reveal">hum is a fast, quiet little music player. Search any song, sing along with the lyrics, bring your Spotify playlists over, and turn the bass all the way up.</p>
     <div class="cta reveal">
-      <a class="btn btn-lg" href="hum.exe" download data-download>
+      <a class="btn btn-lg magnet" href="hum.exe" download data-download>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>
         Download for Windows
       </a>
@@ -61,7 +63,7 @@
           <span class="side-pl"><i style="--a:#2ec4b6;--b:#0b3954"></i>Chill</span>
         </aside>
         <div class="app-main">
-          <div class="app-search">What do you want to hear?</div>
+          <div class="app-search"><span class="s-ico"></span><span id="typed"></span><i class="caret"></i></div>
           <h3>Up late.</h3>
           <div class="liked"><i></i>Liked Songs</div>
           <h4>Recently played</h4>
@@ -76,15 +78,20 @@
       </div>
       <div class="app-player">
         <canvas id="miniWave" aria-hidden="true"></canvas>
-        <div class="now"><i></i><div><b>Golden hour</b><span>Sunset Club</span></div></div>
+        <div class="now"><i id="nowArt"></i><div class="now-txt" id="nowTxt"><b id="nowTitle">Golden hour</b><span id="nowArtist">Sunset Club</span></div></div>
         <div class="ctrl">
-          <div class="btns"><span class="b prev"></span><span class="b play"></span><span class="b next"></span></div>
-          <div class="prog"><span id="tCur">1:12</span><div class="track"><i id="progFill"></i></div><span>3:24</span></div>
+          <div class="btns"><span class="b prev"></span><span class="b play" id="playBtn"></span><span class="b next"></span></div>
+          <div class="prog"><span id="tCur">1:12</span><div class="track"><i id="progFill"></i></div><span id="tTotal">3:24</span></div>
         </div>
         <div class="right"><span class="chip" id="miniFx">Effects</span><div class="vol"><i></i></div></div>
       </div>
     </div>
   </section>
+
+  <!-- ───────────── marquee -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee">
+    <span>Bass boost</span><span>8D audio</span><span>Slowed + reverb</span><span>Synced lyrics</span><span>Spotify import</span><span>SoundCloud</span><span>Visualizer</span><span>Autoplay radio</span><span>Liked songs</span><span>Playlists</span>
+  </div></div>
 
   <!-- ───────────── features -->
   <section class="section" id="features">
@@ -148,7 +155,7 @@
   <section class="section" id="install">
     <p class="kicker reveal">Get started</p>
     <h2 class="reveal">Up and running in a minute.</h2>
-    <ol class="steps">
+    <ol class="steps" id="steps">
       <li class="reveal"><span>1</span><h3>Download</h3><p>Grab <code>hum.exe</code>. It's one file, there's nothing to install.</p></li>
       <li class="reveal"><span>2</span><h3>Open it</h3><p>If Windows says <em>"Windows protected your PC"</em>, click <b>More info</b> then <b>Run anyway</b>. That shows up for apps from small makers.</p></li>
       <li class="reveal"><span>3</span><h3>Press play</h3><p>Search for a song, like it, make playlists. Everything stays saved on your PC.</p></li>
@@ -170,9 +177,9 @@
 
   <!-- ───────────── final cta -->
   <section class="final reveal">
-    <span class="mark xl"><i></i><i></i><i></i></span>
+    <span class="mark xl beat"><i></i><i></i><i></i></span>
     <h2>Turn it up.</h2>
-    <a class="btn btn-lg" href="hum.exe" download data-download>
+    <a class="btn btn-lg magnet" href="hum.exe" download data-download>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>
       Download hum for Windows
     </a>
@@ -186,6 +193,6 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
