@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hum: music, without the noise</title>
+<meta name="description" content="hum is a fast, free music player for Windows. Search any song, follow the lyrics, import your Spotify playlists and crank the bass.">
+<meta property="og:title" content="hum: music, without the noise">
+<meta property="og:description" content="A fast, free music player for Windows.">
+<meta property="og:image" content="icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<!-- the moving glow behind the whole page -->
+<canvas id="bgWave" aria-hidden="true"></canvas>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="hum home">
+    <span class="mark"><i></i><i></i><i></i></span><span class="word">hum</span>
+  </a>
+  <nav class="links">
+    <a href="#features">Features</a>
+    <a href="#effects">Effects</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-sm" href="hum.exe" download data-download>Download</a>
+</header>
+
+<main id="top">
+
+  <!-- ───────────── hero -->
+  <section class="hero">
+    <p class="pill reveal"><span class="dot"></span>Free for Windows 10 &amp; 11</p>
+    <h1 class="reveal">Music,<br><span class="grad">without the noise.</span></h1>
+    <p class="lede reveal">hum is a fast, quiet little music player. Search any song, sing along with the lyrics, bring your Spotify playlists over, and turn the bass all the way up.</p>
+    <div class="cta reveal">
+      <a class="btn btn-lg" href="hum.exe" download data-download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>
+        Download for Windows
+      </a>
+      <a class="btn btn-ghost btn-lg" href="#features">See what it does</a>
+    </div>
+    <p class="meta reveal">Version 1.0 · 20 MB · No install, just open it</p>
+
+    <!-- app preview, drawn in HTML so it stays crisp -->
+    <div class="app reveal" aria-label="Preview of the hum app">
+      <div class="app-bar"><span class="app-title"><span class="mark sm"><i></i><i></i><i></i></span>hum</span><span class="win"><i></i><i></i><i></i></span></div>
+      <div class="app-body">
+        <aside class="app-side">
+          <div class="side-brand"><span class="mark sm"><i></i><i></i><i></i></span>hum</div>
+          <span class="side-link on"><b class="ico home"></b>Home</span>
+          <span class="side-link"><b class="ico search"></b>Search</span>
+          <span class="side-link"><b class="ico heart"></b>Liked Songs</span>
+          <span class="side-head">Playlists</span>
+          <span class="side-pl"><i style="--a:#f08a5d;--b:#b83b5e"></i>Gym</span>
+          <span class="side-pl"><i style="--a:#6a67ce;--b:#1b1464"></i>Late drives</span>
+          <span class="side-pl"><i style="--a:#2ec4b6;--b:#0b3954"></i>Chill</span>
+        </aside>
+        <div class="app-main">
+          <div class="app-search">What do you want to hear?</div>
+          <h3>Up late.</h3>
+          <div class="liked"><i></i>Liked Songs</div>
+          <h4>Recently played</h4>
+          <div class="tiles">
+            <div class="tile"><i style="--a:#e1a778;--b:#5b2c1a"></i><b>Golden hour</b><span>Sunset Club</span></div>
+            <div class="tile"><i style="--a:#7f7fd5;--b:#2b2a63"></i><b>Neon rain</b><span>Night Shift</span></div>
+            <div class="tile"><i style="--a:#3ddc97;--b:#0f3d33"></i><b>Breathe</b><span>Low Tide</span></div>
+            <div class="tile"><i style="--a:#ff6b6b;--b:#541c2a"></i><b>Run it back</b><span>Velvet</span></div>
+            <div class="tile"><i style="--a:#4cc9f0;--b:#16324f"></i><b>Static</b><span>Paper Planes</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="app-player">
+        <canvas id="miniWave" aria-hidden="true"></canvas>
+        <div class="now"><i></i><div><b>Golden hour</b><span>Sunset Club</span></div></div>
+        <div class="ctrl">
+          <div class="btns"><span class="b prev"></span><span class="b play"></span><span class="b next"></span></div>
+          <div class="prog"><span id="tCur">1:12</span><div class="track"><i id="progFill"></i></div><span>3:24</span></div>
+        </div>
+        <div class="right"><span class="chip" id="miniFx">Effects</span><div class="vol"><i></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── features -->
+  <section class="section" id="features">
+    <p class="kicker reveal">What's inside</p>
+    <h2 class="reveal">Everything you need.<br><span class="dim">Nothing you don't.</span></h2>
+    <div class="grid">
+      <article class="card reveal">
+        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span>
+        <h3>Any song, instantly</h3>
+        <p>Search the whole YouTube Music catalogue and hit play. Songs start fast and keep going with autoplay radio.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h11M4 12h11M4 17h7"/><path d="m16 15 3 3 3-3M19 18V9"/></svg></span>
+        <h3>Bring your playlists</h3>
+        <p>Paste a Spotify playlist link and hum brings every track over. SoundCloud links work too.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 11h10M5 16h12M5 21h6"/></svg></span>
+        <h3>Lyrics that follow along</h3>
+        <p>Open the lyrics screen and the words light up in time with the song, over the album colours.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 18V9M9 18V5M14 18v-7M19 18V8"/></svg></span>
+        <h3>Bass boost &amp; 8D</h3>
+        <p>One tap for heavy bass, clearer vocals, concert-hall reverb or 8D audio that spins around your head.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 1 8-8"/><path d="m12 12 4-3"/></svg></span>
+        <h3>Slowed + reverb</h3>
+        <p>Change the speed of any song, or switch on slowed + reverb for the late-night version.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 15c3 0 3-6 6-6s3 9 6 9 3-12 6-12"/></svg></span>
+        <h3>A visualizer that glows</h3>
+        <p>A soft wave rises out of the player and moves with the beat, tinted to the album cover. Turn it off any time.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ───────────── effects demo -->
+  <section class="section effects" id="effects">
+    <div class="fx-copy">
+      <p class="kicker reveal">Effects</p>
+      <h2 class="reveal">Make it hit<br><span class="dim">the way you want.</span></h2>
+      <p class="reveal">Pick a sound and watch it change. In the app it's one button next to the speed control, and it remembers your choice.</p>
+      <div class="fx-chips reveal" role="group" aria-label="Try an effect">
+        <button class="fx on" data-fx="off">Normal</button>
+        <button class="fx" data-fx="bass">Bass boost</button>
+        <button class="fx" data-fx="max">Bass boost max</button>
+        <button class="fx" data-fx="vocal">Vocals</button>
+        <button class="fx" data-fx="eightd">8D audio</button>
+      </div>
+    </div>
+    <div class="fx-stage reveal">
+      <canvas id="fxWave" aria-hidden="true"></canvas>
+      <div class="fx-label"><span id="fxName">Normal</span><small id="fxDesc">The song as it was mixed.</small></div>
+    </div>
+  </section>
+
+  <!-- ───────────── install -->
+  <section class="section" id="install">
+    <p class="kicker reveal">Get started</p>
+    <h2 class="reveal">Up and running in a minute.</h2>
+    <ol class="steps">
+      <li class="reveal"><span>1</span><h3>Download</h3><p>Grab <code>hum.exe</code>. It's one file, there's nothing to install.</p></li>
+      <li class="reveal"><span>2</span><h3>Open it</h3><p>If Windows says <em>"Windows protected your PC"</em>, click <b>More info</b> then <b>Run anyway</b>. That shows up for apps from small makers.</p></li>
+      <li class="reveal"><span>3</span><h3>Press play</h3><p>Search for a song, like it, make playlists. Everything stays saved on your PC.</p></li>
+    </ol>
+  </section>
+
+  <!-- ───────────── faq -->
+  <section class="section" id="faq">
+    <p class="kicker reveal">FAQ</p>
+    <h2 class="reveal">Questions.</h2>
+    <div class="faq">
+      <details class="reveal"><summary>Is hum free?</summary><p>Yes. No account, no subscription.</p></details>
+      <details class="reveal"><summary>Does it work on Mac or my phone?</summary><p>Not right now. hum is made for Windows 10 and 11.</p></details>
+      <details class="reveal"><summary>Why does Windows warn me when I open it?</summary><p>Windows shows that warning for any app that hasn't paid for a code-signing certificate. Click <b>More info</b> and then <b>Run anyway</b>.</p></details>
+      <details class="reveal"><summary>Where are my liked songs and playlists saved?</summary><p>On your own PC, inside hum. Nothing is uploaded anywhere.</p></details>
+      <details class="reveal"><summary>Can I turn off the visualizer?</summary><p>Yes. Open <b>Settings</b> in the sidebar and switch off the player bar or lyrics visualizer.</p></details>
+    </div>
+  </section>
+
+  <!-- ───────────── final cta -->
+  <section class="final reveal">
+    <span class="mark xl"><i></i><i></i><i></i></span>
+    <h2>Turn it up.</h2>
+    <a class="btn btn-lg" href="hum.exe" download data-download>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>
+      Download hum for Windows
+    </a>
+    <p class="meta">Free · 20 MB · Windows 10 &amp; 11</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="brand"><span class="mark sm"><i></i><i></i><i></i></span><span class="word">hum</span></span>
+  <span>Made for listening.</span>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js?v=3"></script>
+</body>
+</html>
