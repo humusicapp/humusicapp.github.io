@@ -1,0 +1,67 @@
+/* hum share page: a playlist or song someone sent from the app */
+body.share-page { background: transparent; }
+.share-page .bg-glow { opacity: .8; }
+.share-bg { position: fixed; inset: -15%; z-index: -3; background-size: cover; background-position: center; opacity: 0;
+  filter: blur(90px) saturate(1.5) brightness(.42); transform: scale(1.1); transition: opacity 1.4s var(--ease); }
+.share-bg.in { opacity: 1; }
+.share-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,11,.2), #0a0a0b 75%); }
+
+.sh { padding: 70px 0 40px; }
+.sh-head { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: end; }
+.sh-cover { width: 260px; height: 260px; border-radius: 20px; overflow: hidden; display: grid; background: #18181b;
+  box-shadow: 0 40px 90px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.06); animation: coverIn 1s var(--ease) both; }
+.sh-cover.quad { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.sh-cover img { min-width: 0; min-height: 0; }
+.sh-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sh-cover.liked { place-items: center; background: linear-gradient(135deg, #ff5d73, #7d4dff); }
+.sh-cover.liked svg { width: 90px; height: 90px; fill: #fff; }
+@keyframes coverIn { from { opacity: 0; transform: translateY(20px) scale(.94); } }
+.sh-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--accent)); }
+.sh h1 { margin-top: 10px; font-size: clamp(34px, 5.5vw, 64px); line-height: 1.02; letter-spacing: -.045em; font-weight: 800; overflow-wrap: anywhere; }
+.sh-meta { margin-top: 12px; color: var(--muted); font-size: 16px; }
+.sh-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.sh-actions .mark.sm { color: #0a0a0b; }
+.sh-hint, .sh-blend { margin-top: 16px; max-width: 560px; color: var(--muted); font-size: 14.5px; }
+.sh-hint a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.sh-blend { padding: 14px 16px; border-radius: 14px; background: rgba(var(--accent), .1); border: 1px solid rgba(var(--accent), .22); color: var(--text); }
+
+.sh-list { list-style: none; margin-top: 54px; border-top: 1px solid var(--line); }
+.sh-row { display: grid; grid-template-columns: 34px 48px minmax(0, 1fr) auto 40px; align-items: center; gap: 14px; padding: 10px 10px; border-radius: 12px;
+  transition: background .2s; opacity: 0; transform: translateY(10px); animation: rowIn .6s var(--ease) forwards; }
+.sh-row:hover { background: rgba(255,255,255,.045); }
+@keyframes rowIn { to { opacity: 1; transform: none; } }
+.sh-row .n { color: var(--faint); font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+.sh-row img, .sh-row .ph { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: #1c1c20; display: block; }
+.sh-row .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-row .a { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-row .d { color: var(--faint); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.sh-row .go { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--faint); transition: all .2s; }
+.sh-row .go:hover { color: var(--text); background: rgba(255,255,255,.08); }
+.sh-row .go svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* one shared song: a big centred card */
+.sh.one .sh-head { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+.sh.one .sh-cover { width: min(340px, 80vw); height: min(340px, 80vw); }
+.sh.one .sh-actions { justify-content: center; }
+.sh.one .sh-hint { margin-inline: auto; }
+.sh.one .sh-list { display: none; }
+
+.sh-error { text-align: center; padding: 60px 0; }
+.sh-error h1 { font-size: 40px; }
+.sh-error p { color: var(--muted); margin-top: 12px; }
+.sh-error .btn { margin-top: 26px; }
+
+.skel { background: linear-gradient(90deg, #17171a 0%, #222227 50%, #17171a 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.skel-line { display: block; width: 60%; height: .8em; border-radius: 10px; background: linear-gradient(90deg, #17171a 0%, #222227 50%, #17171a 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (max-width: 760px) {
+  .sh { padding-top: 40px; }
+  .sh-head { grid-template-columns: 1fr; gap: 26px; }
+  .sh-cover { width: 200px; height: 200px; }
+  .sh-row { grid-template-columns: 24px 44px minmax(0, 1fr) 34px; }
+  .sh-row .d { display: none; }
+}
+
+/* covers rebuilt from a YouTube id come with black bars: show only the square in the middle */
+img[src*="i.ytimg.com/vi/"][src$="/hqdefault.jpg"] { object-fit: cover; clip-path: inset(12.5% round 3px); transform: scale(1.3334); }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared on hum</title>
+<meta name="description" content="A playlist shared from hum, the free music player for Windows.">
+<meta property="og:title" content="Shared on hum">
+<meta property="og:description" content="Open it in hum, the free music player for Windows.">
+<meta property="og:image" content="https://humusicapp.github.io/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="share.css?v=1">
+</head>
+<body class="share-page">
+
+<div class="share-bg" id="shareBg" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="./" aria-label="hum home">
+    <span class="mark"><i></i><i></i><i></i></span><span class="word">hum</span>
+  </a>
+  <nav class="links"><a href="./#features">What is hum?</a></nav>
+  <a class="btn btn-sm" href="hum.exe" download>Download</a>
+</header>
+
+<main class="sh">
+  <section class="sh-head" id="head">
+    <div class="sh-cover skel" id="cover"></div>
+    <div class="sh-info">
+      <p class="sh-eyebrow" id="eyebrow">Shared on hum</p>
+      <h1 id="title"><span class="skel-line"></span></h1>
+      <p class="sh-meta" id="meta"></p>
+      <div class="sh-actions" id="actions" hidden>
+        <a class="btn btn-lg" id="openHum" href="#">
+          <span class="mark sm"><i></i><i></i><i></i></span> Open in hum
+        </a>
+        <a class="btn btn-ghost btn-lg" href="hum.exe" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg> Get hum free
+        </a>
+      </div>
+      <p class="sh-hint" id="hint" hidden>Nothing happened? You need hum on your PC first. It’s free and takes a minute: <a href="hum.exe" download>download hum</a>, open it, then click <b>Open in hum</b> again.</p>
+      <p class="sh-blend" id="blend" hidden><b>Blend:</b> open this in hum and tap <b>Blend with my likes</b> to mix their taste with yours into one playlist.</p>
+    </div>
+  </section>
+
+  <ol class="sh-list" id="list"></ol>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="./"><span class="mark sm"><i></i><i></i><i></i></span><span class="word">hum</span></a>
+  <span>Music, without the noise.</span>
+</footer>
+
+<script src="share.js?v=1"></script>
+</body>
+</html>
